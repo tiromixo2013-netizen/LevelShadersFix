@@ -161,6 +161,10 @@ class $modify(ShaderLayer) {
 
         m_textureContentSize = CCSize(std::floor(cringe), std::floor(cringe));
         m_targetTextureSize = visibleSize;
+        // Keep ShaderLayer::update()'s size check in sync with this render target.
+        // Without this, the game's original m_screenSize remains different and
+        // setupShader(false) is called again every frame, repeatedly rebuilding the FBO.
+        m_screenSize = m_targetTextureSize;
         m_targetTextureSizeExtra = m_targetTextureSize - visibleSize;
 
         m_sprite = CCSprite::create();
